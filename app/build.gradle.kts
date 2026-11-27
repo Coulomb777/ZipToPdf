@@ -1,9 +1,3 @@
-
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
-
 android {
     namespace = "jp.example.ziptopdf"
     compileSdk = 35
@@ -15,10 +9,14 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-}
 
-dependencies {
-    implementation("androidx.activity:activity-ktx:1.9.3")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
-    implementation("androidx.documentfile:documentfile:1.0.1")
+    // ここから追加
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
